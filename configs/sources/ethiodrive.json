@@ -1,0 +1,40 @@
+{
+  "source_id": "ethiodrive",
+  "source_name": "EthioDrive",
+  "base_url": "https://ethiodrive.com",
+  "listing_url": "https://ethiodrive.com/",
+  "terms_url": null,
+  "privacy_url": "https://ethiodrive.com/privacy",
+  "robots_url": "https://ethiodrive.com/robots.txt",
+  "permission_status": "unverified",
+  "terms_reviewed": false,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    }
+  },
+  "expected_fields": [
+    "make",
+    "model",
+    "year",
+    "asking_price_etb",
+    "mileage_km",
+    "fuel_type",
+    "transmission",
+    "location",
+    "seller_type",
+    "listing_url"
+  ],
+  "notes": [
+    "Earlier reconnaissance found structured vehicle cards and a structured seller form.",
+    "Privacy policy is not a scraping license; locate and review terms before collection."
+  ]
+}
