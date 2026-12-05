@@ -1,29 +1,31 @@
-# API collection branch — NHTSA vPIC
+# API collection branch — target API status and supplementary reference data
 
-## What was tested
-The public NHTSA vPIC endpoint `GetMakesForVehicleType/car?format=json` was opened and returned structured JSON with 195 passenger-car makes. Six make records (Toyota, Hyundai, BYD, Suzuki, Nissan and Kia) were extracted into `data/api/vpic_car_makes_sample.csv`. IDs and names are direct values from the returned API payload.
+## Intended marketplace scope
+The project's three intended listing sources are:
+1. AfroMekina — https://www.afromekina.com/
+2. Adey Market — https://adey-market.com/categories/cars
+3. Jiji Ethiopia — https://jiji.com.et/am/addis-ababa/cars
+
+No official public API or authorized data feed has been verified for any of these three marketplaces. Do not call an undocumented internal endpoint an official API, and do not use the API method to bypass a site's terms or access controls.
+
+## Existing supplementary sample
+The branch retains a limited NHTSA vPIC vehicle-reference sample. It is not scraped Ethiopian marketplace data, does not contain local asking prices or seller listings, and cannot be counted as the project's target-source collection.
+
+The public NHTSA vPIC endpoint GetMakesForVehicleType/car?format=json returned 195 passenger-car makes in prior research. Six make rows (Toyota, Hyundai, BYD, Suzuki, Nissan and Kia) were saved as a reference sample. The endpoint is US-oriented and its coverage depends on manufacturer submissions.
 
 ## Difficulty and limitations
-- **Difficulty: low for basic access; medium for useful integration.** The endpoint is documented and does not require registration. The API explicitly uses automated traffic rate control, so the collector spaces model requests and bounds request volume.
-- This is a US government vehicle reference catalogue, not an Ethiopian marketplace. It has no Ethiopian asking prices, seller listings or local listing locations.
-- Coverage depends on manufacturer submissions to the US catalog. Some Ethiopia-market models and trims may be absent or differently represented.
-- The web research interface retrieved the makes endpoint, but direct outbound HTTPS from the isolated execution container failed DNS resolution. Therefore a full local automated run and model-level output were **not** run here.
-- The committed six-row CSV is a verified reference sample, not the full 195-row response and not Ethiopian listing data.
-
-## Run locally
-```powershell
-pip install requests
-python scraper/api_collector.py
-```
-Raw JSON and a normalized CSV are saved under `data/api`. Use `--makes-only` to avoid model requests. Keep at least a 0.5-second delay and stop on errors or throttling.
-
-## Sources
-- API endpoint: https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json
-- API documentation: https://vpic.nhtsa.dot.gov/api/
-- API overview: https://vpic.nhtsa.dot.gov/about/
+- Official target-source API integration: not currently possible to verify. No documented API credentials, endpoints, usage terms or response schema were established for AfroMekina, Adey Market or Jiji.
+- NHTSA reference API: low basic access difficulty; medium integration difficulty. It is documented and does not require registration, but uses automated traffic rate control.
+- Direct outbound HTTPS from the isolated execution container previously failed DNS resolution. Therefore a full local automated API run/model-level output was not verified.
+- Jiji's terms prohibit copying, modifying or distributing another user's content without the respective user's consent and prohibit harvesting user personal information without consent. No Jiji API or collection permission is established.
 
 ## Outcome
-**Endpoint accessibility:** confirmed by public API response.  
-**Sample extraction:** completed (6 makes).  
-**Full local automated run/model collection:** not verified in this environment.  
-**E-CAR INTEL role:** supplementary make/model normalization only; not Ethiopian market evidence.
+Official API for AfroMekina: not verified.
+Official API for Adey Market: not verified.
+Official API for Jiji Ethiopia: not verified.
+NHTSA reference API sample: 6 make rows retained; supplementary only.
+Ethiopian listing records collected through an API: 0.
+Status: pending an official API/data-feed offer from one of the target marketplaces or instructor-approved external dataset plan.
+
+## Academic and technical note
+An API criterion should be satisfied with a documented, permitted API relevant to the project and transparently described. Do not represent NHTSA as an API supplied by the three Ethiopian sources. Do not invent API endpoints or fabricate records.
