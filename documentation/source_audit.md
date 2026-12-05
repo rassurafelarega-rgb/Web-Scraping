@@ -1,53 +1,61 @@
 # Source audit and permission register
 
-**Status: INCOMPLETE. No automated collection from the three intended marketplaces is currently approved.** Page visibility is not permission to copy, aggregate or republish listing content.
+**Status: INCOMPLETE. Initial source inspection has begun, but no direct scraper run or approved bulk collection has succeeded.** Search-indexed page content is useful for identifying page structure and sample fields; it is not counted as a dataset scraped by our collectors.
 
 ## Official intended sources
 
 ### 1. AfroMekina
-- Canonical URL: https://www.afromekina.com/
+- Canonical listing page: https://afromekina.com/cars
+- Toyota category: https://afromekina.com/cars/toyota
 - Investigation date: 2026-12-05
-- Evidence: public search indexing identifies it as an Ethiopian car marketplace. Direct page HTML/DOM was not obtained in the isolated environment.
-- robots.txt: https://www.afromekina.com/robots.txt — could not be retrieved through the available research browser.
-- Terms/privacy: no current applicable terms were verified.
-- Static/dynamic behavior: not established; inspect only after authorization.
+- Fresh public search-index evidence shows a vehicle listing catalogue with make/model, ETB asking price, year, mileage, fuel, transmission and links to details. The indexed cars page showed multiple listings; a specific indexed listing example was `https://afromekina.com/cars/toyota-corolla-2003-13249` (2003 Toyota Corolla, ETB 3,500,000, automatic, petrol, Abnet/Addis Ababa; listing text itself contained a different 3,450,000 ETB price, so the record needs manual verification before use).
+- Another indexed listing: `https://afromekina.com/cars/toyota-5l-2002-14904` (2002 Toyota 5L, ETB 3,900,000, manual, diesel; mileage shown as 0 km in structured specs but N/A in description). This discrepancy demonstrates why raw values and quality flags must be preserved.
+- Direct HTML fetch and DOM inspection: **not completed**. The web research index can display excerpts, but opening the exact pages through the browser returned internal errors.
+- robots.txt: https://afromekina.com/robots.txt — retrieval failed; current terms/privacy and automated-collection permission not verified.
 - Permission: **NOT CONFIRMED**.
-- Difficulty: low for identifying the marketplace; unknown for actual extraction because HTML, selectors and runtime were not tested.
-- Decision: **PENDING**. Contact the operator for written academic-research permission and allowed fields/request rate before automated collection.
+- Difficulty: listing fields are discoverable from indexed page content, but direct request/HTML collection and selector validation are blocked by the isolated execution environment's DNS failure. This is not evidence of a website block.
+- Decision: do not run bulk collection until current terms/robots and permission are verified. A small, non-republished research sample may be considered only after source/instructor permission is established.
 
 ### 2. Adey Market
 - Cars category: https://adey-market.com/categories/cars
+- Current indexed location page: https://adey-market.com/categories/cars/in/addis-ababa
 - Privacy notice: https://adey-market.com/privacy
+- About: https://adey-market.com/about
 - Investigation date: 2026-12-05
-- Evidence: the current privacy notice describes Adey Market as a search engine for Ethiopian sellers' public listings. It says listings may originate from public Telegram channels, shop websites, Instagram business accounts, YouTube and TikTok. Listings link back to the original source and can be removed by sellers.
-- Additional proposal research supplied by the team states that Adey Market's terms prohibit bulk collection. Current terms URL and exact clause still need direct verification; do not treat this as resolved.
-- robots.txt: https://adey-market.com/robots.txt — could not be retrieved through the available research browser.
-- Third-party rights: a public listing on Adey Market may contain content owned or supplied by another seller/platform. Permission from Adey alone may not resolve all rights.
-- Permission: **NOT CONFIRMED; HOLD**.
-- Difficulty: public search results expose listing snippets, but direct category HTML/DOM, selectors, pagination and permitted extraction scope were not tested.
-- Decision: obtain written authorization from Adey and clarify rights/permission for the underlying listing content before collection. Do not bulk-crawl the index or mirror listing text/images.
+- Current indexed search results show car offers with source platform (e.g. Telegram/TikTok), asking price, shop/channel name, city and relative posting time. A recent indexed page showed 10,712+ Addis Ababa offers and 24 offers per page, but the total/page count varies between crawls and must not be treated as a stable count.
+- The privacy notice (as of 22 October 2026) describes Adey as a search engine for Ethiopian sellers' public listings; says it reads public Telegram channels, shop websites (respecting robots.txt and their terms), Instagram business accounts, YouTube and TikTok; each result links to the original; and listings read from public posts are deleted after up to 90 days. The About page says listing fields are shown as supplied by the seller, with a link to the original.
+- Important: Adey is an aggregator. A result may originate from a third-party seller/channel. Adey's own public visibility does not grant us permission to copy or bulk collect underlying seller content.
+- Direct page HTML/DOM and terms of use: not inspected successfully. robots.txt retrieval failed.
+- Permission: **NOT CONFIRMED**. Written authorization from Adey and clarity on third-party source permissions are needed.
+- Difficulty: search result excerpts expose useful fields, but direct page extraction and browser/JS behavior are untested; content provenance and rights add medium-to-high complexity.
+- Decision: hold bulk collection until authorization and permitted fields/scope are confirmed. Prefer Adey's own documented export or permissioned feed if offered.
 
 ### 3. Jiji Ethiopia
-- Vehicle category starting point: https://jiji.com.et/am/addis-ababa/cars
+- Cars category: https://jiji.com.et/cars
 - Terms: https://jiji.com.et/rules.html
-- Privacy policy: https://jiji.com.et/privacy.html
 - Investigation date: 2026-12-05
-- Evidence: Jiji's terms state users must not copy, modify or distribute other users' User Content without the respective user's consent (clause 7.16). Clause 7.17 prohibits harvesting or otherwise collecting information about users, including email addresses and phone numbers, without consent.
-- robots.txt: https://jiji.com.et/robots.txt — could not be retrieved through the available research browser.
+- The public category page is readable through the research browser and exposes filter counts, makes, prices and listing snippets. A current indexed result showed listings such as Suzuki Dzire 2021, BYD E2 2025 and Toyota Carina E 1995.
+- Terms clauses 7.16 and 7.17 state users must not copy, modify or distribute another user's User Content without that user's consent, and must not harvest or otherwise collect information about users (including email addresses and phone numbers) without consent.
+- Direct page access for research is not equivalent to consent to copy the listings. No platform authorization or seller/content-owner consent is documented.
+- robots.txt retrieval failed.
 - Permission: **NOT CONFIRMED**.
-- Static/dynamic behavior: not tested. Do not infer a public API from page behavior.
-- Difficulty: the main obstacle is content-owner consent and platform permission, not a proven technical block.
-- Decision: **NO AUTOMATED COLLECTION** unless the platform and relevant content owners provide appropriate permission. Do not collect seller phone numbers, emails, usernames or other personal contact details.
+- Decision: **NO AUTOMATED COLLECTION OR REPRODUCTION OF USER LISTINGS** unless the platform and relevant content owners authorize it. No seller names, phone numbers, emails, usernames or other personal contact details should enter the dataset.
+
+## Initial collection attempt log (2026-12-05)
+- Research-browser search was used to inspect public listing pages and identify fields/URLs. This is source reconnaissance, not a direct scraper run and not counted as scraped records.
+- Direct Python HTTPS request from the execution container to AfroMekina failed at DNS resolution (`Temporary failure in name resolution`). Earlier attempts against other domains in this isolated environment had the same issue.
+- Exact page opens for AfroMekina and Adey Market also returned internal browser errors; Jiji's category and terms pages were readable through the browser.
+- robots.txt retrieval failed for all three domains in this environment.
+- No CAPTCHA, login wall or anti-bot challenge was observed. No access-control bypass was attempted.
+- Direct HTML records successfully scraped by our code: **0**.
+- Verified dataset rows committed: **0**.
+- Do not describe the DNS failure as a website block or claim that any scraper is working.
 
 ## Three-method branch mapping
-The branches represent methods, not a claim that all three sites can be scraped:
-- Static branch: AfroMekina is the first candidate, pending approval and direct HTML inspection.
-- Dynamic branch: Adey Market is a candidate only after written authorization and clarification of underlying seller-content rights.
-- API branch: no official public API has been verified for AfroMekina, Adey Market or Jiji Ethiopia. The NHTSA vPIC sample in that branch is only a supplementary vehicle-reference dataset, not Ethiopian listing data. Do not label it as an API from one of the three target sources.
-- Jiji remains an intended comparison source but is held until content-owner and platform permissions are resolved.
-
-## Execution environment finding
-Direct outbound HTTPS from the isolated execution container previously failed DNS resolution for the candidate sites and API host. This is an environment/network limitation, not evidence that any source blocked or rejected the scraper. The research browser could view some indexed listing information and policy pages. No CAPTCHA or anti-bot challenge was encountered in the inspected evidence.
+- Static branch: AfroMekina candidate. Actual HTML and selectors still need to be inspected from a machine with network access and after permission checks.
+- Dynamic branch: Adey Market candidate. Do not assume Selenium is required; inspect normal page rendering first after permission checks.
+- API branch: no documented official API/data feed verified for AfroMekina, Adey Market or Jiji. NHTSA vPIC is only supplementary vehicle-reference data, not an API from the target sources.
+- Jiji is held from automated collection because its terms require user consent for copying User Content and collecting user information.
 
 ## Audit template for future source approval
 - Source name and canonical URL:
