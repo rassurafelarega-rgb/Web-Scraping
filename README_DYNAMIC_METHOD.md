@@ -1,33 +1,49 @@
-# Dynamic JavaScript collection branch — Adey Market candidate
+# Dynamic browser method branch — six-source evaluation
 
-## Intended source
-Adey Market cars: https://adey-market.com/categories/cars
+This branch is the isolated implementation and testing track for **JavaScript-rendered/browser-interaction collection**. It must evaluate all six registered E-CAR INTEL sources, not just Adey Market.
 
-This branch is the dynamic-method work area. It does not establish that automated extraction from Adey Market or its underlying sellers is permitted.
+## Six sources in scope
 
-## Investigation result (2026-12-05)
-Adey Market's privacy notice describes the service as a search engine for Ethiopian sellers' public listings. It says listings may originate from public Telegram channels, shop websites, Instagram business accounts, YouTube and TikTok, and that each result links to its original source. This means listing text, photos and other material may belong to third-party sellers/platforms.
+| Source ID | Marketplace | Listing URL | Current evidence |
+|---|---|---|---|
+| afromekina | AfroMekina | https://afromekina.com/cars | Indexed listing cards; dynamic rendering not established |
+| adey_market | Adey Market | https://adey-market.com/categories/cars | Indexed listing text; dynamic rendering not established; aggregator rights need review |
+| jiji_ethiopia | Jiji Ethiopia | https://jiji.com.et/cars | Category page readable; dynamic rendering not established; terms require consent for copying user content |
+| ethiodrive | EthioDrive | https://ethiodrive.com/ | Structured cards reported; dynamic rendering not established |
+| cargebeya | CarGebeya | https://www.cargebeya.com/buy-cars | Search filters visible; dynamic rendering not established |
+| ethiocar | Ethiocar | https://ethiocar.net/ | Detailed cards visible; dynamic rendering not established |
 
-The team's source proposal also records a bulk-collection restriction in Adey Market's terms. The current terms page and exact clause still need direct verification. The research browser could not load the cars category directly, and no browser DOM, listing card, pagination or JavaScript behavior was inspected.
+## Method definition
 
-## Difficulty encountered
-- Source interpretation: medium. Adey Market is an aggregator, so its visible listings may be third-party content rather than Adey's own material.
-- Dynamic rendering: unknown/not tested. There is not enough evidence to assert that Selenium is required. Browser inspection was not completed.
-- Terms/robots: unresolved. https://adey-market.com/robots.txt could not be retrieved through the available research browser; current terms and bulk-use permission need direct confirmation.
-- Permission: not confirmed. Written authorization from Adey and clarification of underlying content-owner rights are required before collection.
-- Collected records: 0. No synthetic or manually invented rows were added.
+First compare the ordinary HTTP response with the browser-rendered DOM. Use Selenium or Playwright only when vehicle listings or pagination genuinely require JavaScript or interaction. Do not assume a site is dynamic because it has filters or animations.
 
-## Safety gate
-The example config sets terms_approved to false. Do not enable until the source has expressly authorized the intended collection scope, any third-party content rights are resolved, robots.txt is checked, and teacher approval is documented. Do not mirror images, descriptions or seller personal details without authorization. Stop on CAPTCHA, login requirements, access denial or rate limiting.
+## Current verified result (2026-12-05)
 
-## Run only after approval
-Install selenium, install Chrome and use Selenium Manager or a compatible driver. Inspect the approved page in a normal browser and configure stable selectors before running scraper/dynamic_scraper.py.
+- No Selenium/Playwright collector run was executed in the assistant environment.
+- Browser research rendering is not equivalent to a locally executed Selenium/Playwright scrape.
+- No browser DOM selectors or interaction flows were verified.
+- No scraper-collected Ethiopian listing records exist yet.
+- robots/terms/permission are not cleared for bulk collection.
 
-## Outcome
-Source target: Adey Market.
-Dynamic listing cards observed: no.
-Selenium run tested: no.
-Terms/robots verified: no.
-Permission confirmed: no.
-Records collected: 0.
-Status: hold pending written authorization, rights clarification and browser inspection.
+## Rules
+
+- Read each source config in `configs/sources/` and `configs/source_method_matrix.json`.
+- Use explicit waits, a visible normal browser and a conservative test.
+- Do not use stealth, proxy rotation, fingerprint spoofing, CAPTCHA solvers or login/access bypass.
+- Stop on CAPTCHA, login, HTTP 401/403/429, robots prohibition, explicit denial or terms restriction.
+- Never collect seller names, phone numbers, email addresses or account identifiers.
+- Adey Market aggregates third-party content; resolve both platform and underlying content rights before collection.
+- Do not copy Jiji user content without required consent.
+- Save output under `data/raw/<source_id>/dynamic_browser/`, with source URL and UTC timestamp.
+- Do not fabricate rows or describe browser search results as scraped data.
+
+## Required branch deliverables
+
+1. Static-vs-rendered DOM comparison for all six sources.
+2. Evidence showing which sources actually require browser rendering.
+3. Interaction and pagination description where permitted.
+4. Machine-readable results for all six source/method combinations.
+5. Tests for waits, timeouts, policy stop conditions and record provenance.
+6. Exact counts and blockers in the final report.
+
+**Status:** dynamic method evaluation pending local browser execution and policy clearance.
