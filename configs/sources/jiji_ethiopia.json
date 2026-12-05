@@ -1,0 +1,41 @@
+{
+  "source_id": "jiji_ethiopia",
+  "source_name": "Jiji Ethiopia",
+  "base_url": "https://jiji.com.et",
+  "listing_url": "https://jiji.com.et/cars",
+  "terms_url": "https://jiji.com.et/rules.html",
+  "privacy_url": null,
+  "robots_url": "https://jiji.com.et/robots.txt",
+  "permission_status": "held_terms_require_consent",
+  "terms_reviewed": true,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "technical_probe_only"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "technical_probe_only"
+    }
+  },
+  "expected_fields": [
+    "make",
+    "model",
+    "year",
+    "asking_price_etb",
+    "mileage_km",
+    "fuel_type",
+    "transmission",
+    "condition",
+    "location",
+    "listing_url"
+  ],
+  "notes": [
+    "Terms clauses 7.16-7.17 restrict copying user content without user consent and harvesting user information without consent.",
+    "Do not extract or reproduce listings until platform and relevant content-owner consent are documented.",
+    "Never collect phone numbers, emails, usernames or other personal contact data."
+  ]
+}
