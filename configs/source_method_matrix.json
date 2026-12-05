@@ -1,0 +1,138 @@
+{
+  "project": "E-CAR INTEL",
+  "updated_at": "2026-12-05",
+  "sources": [
+    "afromekina",
+    "adey_market",
+    "jiji_ethiopia",
+    "ethiodrive",
+    "cargebeya",
+    "ethiocar"
+  ],
+  "methods": [
+    "static_html",
+    "dynamic_browser",
+    "documented_api"
+  ],
+  "rules": {
+    "collection_default": "disabled",
+    "public_visibility_is_permission": false,
+    "snippets_are_dataset_records": false,
+    "exclude_personal_contact_data": true,
+    "stop_on": [
+      "captcha",
+      "login_wall",
+      "http_401",
+      "http_403",
+      "http_429",
+      "explicit_denial",
+      "robots_disallow",
+      "terms_prohibition"
+    ],
+    "retry_only": [
+      "network_timeout",
+      "temporary_dns_failure",
+      "http_5xx"
+    ]
+  },
+  "evaluation": {
+    "afromekina": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    },
+    "adey_market": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    },
+    "jiji_ethiopia": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    },
+    "ethiodrive": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    },
+    "cargebeya": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    },
+    "ethiocar": {
+      "static_html": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "dynamic_browser": {
+        "status": "not_verified",
+        "collection_enabled": false
+      },
+      "documented_api": {
+        "status": "no_public_api_verified",
+        "collection_enabled": false
+      }
+    }
+  },
+  "output_layout": "data/raw/<source_id>/<method>/",
+  "canonical_provenance_fields": [
+    "source_id",
+    "source_name",
+    "source_listing_id",
+    "source_url",
+    "collected_at_utc",
+    "collection_method"
+  ],
+  "notes": [
+    "This is a test plan, not evidence that any method works.",
+    "A no_public_api_verified result is a valid finding; do not invent endpoints.",
+    "Only change collection_enabled after terms/permission and robots checks are documented."
+  ]
+}
