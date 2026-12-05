@@ -1,0 +1,41 @@
+{
+  "source_id": "afromekina",
+  "source_name": "AfroMekina",
+  "base_url": "https://afromekina.com",
+  "listing_url": "https://afromekina.com/cars",
+  "terms_url": null,
+  "privacy_url": null,
+  "robots_url": "https://afromekina.com/robots.txt",
+  "permission_status": "unverified",
+  "terms_reviewed": false,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    }
+  },
+  "expected_fields": [
+    "make",
+    "model",
+    "year",
+    "asking_price_etb",
+    "mileage_km",
+    "fuel_type",
+    "transmission",
+    "condition",
+    "location",
+    "listing_url"
+  ],
+  "notes": [
+    "Search-indexed listings expose useful vehicle fields.",
+    "Indexed examples contain conflicting price or mileage values; retain raw text and add quality flags.",
+    "Do not infer permission from public visibility."
+  ]
+}
