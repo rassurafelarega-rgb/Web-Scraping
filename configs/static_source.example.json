@@ -1,0 +1,16 @@
+{
+  "source_name": "Cars45 Ethiopia",
+  "source_url": "https://www.cars45et.com/listing",
+  "robots_url": "https://www.cars45et.com/robots.txt",
+  "approved_hosts": ["www.cars45et.com"],
+  "terms_approved": false,
+  "user_agent": "E-CAR-INTEL-Student-Research/1.0 (academic project)",
+  "delay_seconds": 3,
+  "card_selector": "REPLACE_AFTER_MANUAL_HTML_INSPECTION",
+  "link_selector": "a[href]",
+  "field_selectors": {
+    "title": "REPLACE_AFTER_MANUAL_HTML_INSPECTION",
+    "price": "REPLACE_AFTER_MANUAL_HTML_INSPECTION",
+    "year": "REPLACE_AFTER_MANUAL_HTML_INSPECTION"
+  }
+}
