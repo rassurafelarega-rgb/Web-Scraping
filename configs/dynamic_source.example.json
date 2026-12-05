@@ -1,0 +1,19 @@
+{
+  "source_name": "ethioCars",
+  "source_url": "https://ethiocars.com/cars",
+  "robots_url": "https://ethiocars.com/robots.txt",
+  "approved_hosts": ["ethiocars.com"],
+  "terms_approved": false,
+  "user_agent": "E-CAR-INTEL-Student-Research/1.0 (academic project)",
+  "headless": true,
+  "wait_seconds": 20,
+  "max_cards": 50,
+  "delay_seconds": 3,
+  "card_selector": "REPLACE_AFTER_BROWSER_INSPECTION",
+  "link_selector": "a[href]",
+  "field_selectors": {
+    "title": "REPLACE_AFTER_BROWSER_INSPECTION",
+    "price": "REPLACE_AFTER_BROWSER_INSPECTION",
+    "year": "REPLACE_AFTER_BROWSER_INSPECTION"
+  }
+}
