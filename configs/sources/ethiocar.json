@@ -1,0 +1,42 @@
+{
+  "source_id": "ethiocar",
+  "source_name": "Ethiocar",
+  "base_url": "https://ethiocar.net",
+  "listing_url": "https://ethiocar.net/",
+  "terms_url": null,
+  "privacy_url": "https://www.ethiocar.net/privacy",
+  "robots_url": "https://ethiocar.net/robots.txt",
+  "permission_status": "unverified",
+  "terms_reviewed": false,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    }
+  },
+  "expected_fields": [
+    "make",
+    "model",
+    "year",
+    "asking_price_etb",
+    "fuel_type",
+    "transmission",
+    "mileage_km",
+    "seats",
+    "condition",
+    "horsepower",
+    "location",
+    "listing_url"
+  ],
+  "notes": [
+    "Browser-readable homepage cards exposed detailed vehicle fields.",
+    "Privacy policy does not itself authorize third-party automated collection; terms need verification."
+  ]
+}
