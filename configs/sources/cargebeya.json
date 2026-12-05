@@ -1,0 +1,38 @@
+{
+  "source_id": "cargebeya",
+  "source_name": "CarGebeya",
+  "base_url": "https://www.cargebeya.com",
+  "listing_url": "https://www.cargebeya.com/buy-cars",
+  "terms_url": "https://www.cargebeya.com/en/p/conditions",
+  "privacy_url": "https://www.cargebeya.com/en/p/privacy-policy",
+  "robots_url": "https://www.cargebeya.com/robots.txt",
+  "permission_status": "unverified",
+  "terms_reviewed": false,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    }
+  },
+  "expected_fields": [
+    "make",
+    "model",
+    "year",
+    "asking_price_etb",
+    "mileage_km",
+    "condition",
+    "location",
+    "listing_url"
+  ],
+  "notes": [
+    "Homepage showed vehicle filters for brand, model, city, price and condition.",
+    "Terms and privacy pages were linked but not successfully reviewed; listing route needs direct validation."
+  ]
+}
