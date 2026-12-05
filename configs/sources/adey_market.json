@@ -1,0 +1,38 @@
+{
+  "source_id": "adey_market",
+  "source_name": "Adey Market",
+  "base_url": "https://adey-market.com",
+  "listing_url": "https://adey-market.com/categories/cars",
+  "terms_url": null,
+  "privacy_url": "https://adey-market.com/privacy",
+  "robots_url": "https://adey-market.com/robots.txt",
+  "permission_status": "unverified_third_party_content",
+  "terms_reviewed": false,
+  "platform_permission_confirmed": false,
+  "content_owner_consent_confirmed": false,
+  "collection_enabled": false,
+  "methods": {
+    "static_html": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    },
+    "dynamic_browser": {
+      "enabled_for_test": true,
+      "status": "candidate"
+    }
+  },
+  "expected_fields": [
+    "listing_title",
+    "vehicle_make",
+    "vehicle_model",
+    "asking_price_etb",
+    "location",
+    "source_platform",
+    "original_listing_url",
+    "posted_at_text"
+  ],
+  "notes": [
+    "Adey Market aggregates third-party listings; permission to collect Adey pages does not automatically authorize reuse of underlying seller content.",
+    "Prefer original listing URL and provenance; do not collect seller personal contact information."
+  ]
+}
