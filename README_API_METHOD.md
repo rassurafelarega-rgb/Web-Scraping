@@ -1,31 +1,47 @@
-# API collection branch — target API status and supplementary reference data
+# Documented API method branch — six-source evaluation
 
-## Intended marketplace scope
-The project's three intended listing sources are:
-1. AfroMekina — https://www.afromekina.com/
-2. Adey Market — https://adey-market.com/categories/cars
-3. Jiji Ethiopia — https://jiji.com.et/am/addis-ababa/cars
+This branch is the isolated implementation and testing track for **officially documented or explicitly authorized APIs**. It must investigate all six E-CAR INTEL sources.
 
-No official public API or authorized data feed has been verified for any of these three marketplaces. Do not call an undocumented internal endpoint an official API, and do not use the API method to bypass a site's terms or access controls.
+## Six sources in scope
 
-## Existing supplementary sample
-The branch retains a limited NHTSA vPIC vehicle-reference sample. It is not scraped Ethiopian marketplace data, does not contain local asking prices or seller listings, and cannot be counted as the project's target-source collection.
+| Source ID | Marketplace | Listing URL | Current API evidence |
+|---|---|---|---|
+| afromekina | AfroMekina | https://afromekina.com/cars | No official public listing API verified |
+| adey_market | Adey Market | https://adey-market.com/categories/cars | No official public listing API verified |
+| jiji_ethiopia | Jiji Ethiopia | https://jiji.com.et/cars | No official public listing API verified; terms consent restrictions apply |
+| ethiodrive | EthioDrive | https://ethiodrive.com/ | No official public listing API verified |
+| cargebeya | CarGebeya | https://www.cargebeya.com/buy-cars | No official public listing API verified |
+| ethiocar | Ethiocar | https://ethiocar.net/ | No official public listing API verified |
 
-The public NHTSA vPIC endpoint GetMakesForVehicleType/car?format=json returned 195 passenger-car makes in prior research. Six make rows (Toyota, Hyundai, BYD, Suzuki, Nissan and Kia) were saved as a reference sample. The endpoint is US-oriented and its coverage depends on manufacturer submissions.
+A `no_public_api_found` result is a valid finding. Do not invent endpoints, scrape undocumented private XHR calls, or treat a browser-internal endpoint as a public API.
 
-## Difficulty and limitations
-- Official target-source API integration: not currently possible to verify. No documented API credentials, endpoints, usage terms or response schema were established for AfroMekina, Adey Market or Jiji.
-- NHTSA reference API: low basic access difficulty; medium integration difficulty. It is documented and does not require registration, but uses automated traffic rate control.
-- Direct outbound HTTPS from the isolated execution container previously failed DNS resolution. Therefore a full local automated API run/model-level output was not verified.
-- Jiji's terms prohibit copying, modifying or distributing another user's content without the respective user's consent and prohibit harvesting user personal information without consent. No Jiji API or collection permission is established.
+## Existing supplementary reference sample
 
-## Outcome
-Official API for AfroMekina: not verified.
-Official API for Adey Market: not verified.
-Official API for Jiji Ethiopia: not verified.
-NHTSA reference API sample: 6 make rows retained; supplementary only.
-Ethiopian listing records collected through an API: 0.
-Status: pending an official API/data-feed offer from one of the target marketplaces or instructor-approved external dataset plan.
+The branch may retain the previously documented six-make NHTSA vPIC reference sample. It is supplementary vehicle-reference data only. It is not an API for any Ethiopian marketplace, contains no Ethiopian asking-price listings, and must not be counted as scraped Ethiopian marketplace records.
 
-## Academic and technical note
-An API criterion should be satisfied with a documented, permitted API relevant to the project and transparently described. Do not represent NHTSA as an API supplied by the three Ethiopian sources. Do not invent API endpoints or fabricate records.
+## Current verified result (2026-12-05)
+
+- No official public vehicle-listing API was verified for any of the six sources.
+- No authorized API request was executed for Ethiopian marketplace listings.
+- The supplementary NHTSA sample is not marketplace listing data.
+- Ethiopian listing records collected through an API: **0**.
+
+## Rules
+
+- Read each source config in `configs/sources/` and `configs/source_method_matrix.json`.
+- Check only official developer documentation, help pages or written authorization.
+- Record API documentation URL, endpoint, method, parameters, pagination, response schema, rate limits and license/permission.
+- Never reverse-engineer private endpoints or bypass access restrictions.
+- Do not collect seller personal contact data.
+- Save permitted raw responses under `data/raw/<source_id>/documented_api/`.
+- Keep any non-marketplace external reference data under `data/external/` and clearly label it supplemental.
+
+## Required branch deliverables
+
+1. API documentation/permission investigation for all six sources.
+2. Machine-readable `no_public_api_found` or authorized endpoint status per source.
+3. Contract tests for documented response schemas and pagination.
+4. Exact record counts, source provenance and limitations.
+5. A clear separation between marketplace listings and supplemental reference datasets.
+
+**Status:** no Ethiopian marketplace listing API integration is currently verified.
