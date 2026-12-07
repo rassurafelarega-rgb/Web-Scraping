@@ -167,3 +167,16 @@ Use [the Antigravity audit prompt](prompts/antigravity_scraping_audit.md) to ins
 ## Academic integrity and AI disclosure
 
 AI may assist with planning, debugging, syntax, refactoring and code review. Team members must understand, test, document and be able to explain every submitted component. Follow the instructor's rules, record AI assistance in [the AI acknowledgment](documentation/ai_acknowledgment.md), and do not submit fabricated data or unsupported claims.
+
+
+## Local scraping audit runner (6 sources × 3 methods)
+
+The repository now includes a runnable diagnostic runner:
+
+- `python run_scraping.py` tests static HTML and rendered DOM for AfroMekina, Adey Market, Jiji Ethiopia, EthioDrive, CarGebeya and Ethiocar, plus checks documented API configuration.
+- It writes JSON and CSV reports under `reports/scraping_runs/`.
+- Install browser support with `python -m playwright install chromium`.
+- Start with diagnostic mode. It does not save listing records.
+- Use `python run_scraping.py --collect` only after current terms, robots policy and required permissions are reviewed and explicitly enabled in the source configuration.
+
+See [Windows local scraper runbook](documentation/local_scraper_runbook.md). The generic parser is a baseline requiring source-specific selector validation; a detected candidate is not a verified dataset record. No undocumented/private API endpoints are guessed, and access denials/challenges are not bypassed.
